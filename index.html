@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zehra'ya Günaydın Şiirleri 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(45deg, #FFE4E6, #FFB6C1, #DDA0DD, #E6E6FA);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #FF69B4;
+            animation: floatUp 4s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: bounceIn 2s ease-out;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            color: #FF1493;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+        
+        .header .subtitle {
+            font-size: 1.5rem;
+            color: #8B008B;
+            font-style: italic;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+            50% { transform: scale(1.05) rotate(5deg); }
+            70% { transform: scale(0.9) rotate(-2deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        .poem-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .poem-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 3px solid #FFB6C1;
+            position: relative;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 1s ease-out forwards;
+            transition: all 0.3s ease;
+        }
+        
+        .poem-card:nth-child(1) { animation-delay: 0.2s; }
+        .poem-card:nth-child(2) { animation-delay: 0.4s; }
+        .poem-card:nth-child(3) { animation-delay: 0.6s; }
+        .poem-card:nth-child(4) { animation-delay: 0.8s; }
+        .poem-card:nth-child(5) { animation-delay: 1s; }
+        
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .poem-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .poem-emoji {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+            text-align: center;
+            animation: rotate 3s ease-in-out infinite;
+        }
+        
+        @keyframes rotate {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(5deg) scale(1.1); }
+        }
+        
+        .poem-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #8B008B;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .poem-text::first-line {
+            color: #FF1493;
+            font-weight: bold;
+        }
+        
+        .capybara-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 3px solid #90EE90;
+            animation: fadeIn 2s ease-out 1.2s both;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .capybara-title {
+            font-size: 2.5rem;
+            color: #228B22;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .capybara-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .capybara-item {
+            background: #F0FFF0;
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px solid #98FB98;
+            animation: bounce 2s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        
+        .capybara-item:nth-child(1) { animation-delay: 0s; }
+        .capybara-item:nth-child(2) { animation-delay: 0.3s; }
+        .capybara-item:nth-child(3) { animation-delay: 0.6s; }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .capybara-item:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .capybara-emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .capybara-text {
+            color: #006400;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 25px;
+            margin-top: 40px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px rgba(255, 20, 147, 0.3); }
+            100% { box-shadow: 0 0 30px rgba(255, 20, 147, 0.6); }
+        }
+        
+        .footer-text {
+            font-size: 1.3rem;
+            color: #8B008B;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .love-meter {
+            background: #E0E0E0;
+            height: 30px;
+            border-radius: 15px;
+            margin: 20px auto;
+            width: 300px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #FF1493;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .love-meter:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+        
+        .love-fill {
+            background: linear-gradient(90deg, #FF69B4, #FF1493, #DC143C);
+            height: 100%;
+            width: 0%;
+            border-radius: 13px;
+            transition: width 2s ease-out;
+            position: relative;
+        }
+        
+        .love-meter-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .header .subtitle { font-size: 1.2rem; }
+            .poem-container { grid-template-columns: 1fr; }
+            .capybara-gallery { flex-direction: column; align-items: center; }
+            .love-meter { width: 250px; }
+        }
+        
+        .sparkle {
+            position: absolute;
+            color: #FFD700;
+            font-size: 1rem;
+            animation: sparkleAnim 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkleAnim {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>🌸 Zehra'ya Günaydın Şiirleri 🌸</h1>
+            <p class="subtitle">Sevgiyle yazılmış, kalpten gelen sözler...</p>
+        </header>
+        
+        <div class="poem-container">
+            <div class="poem-card">
+                <span class="poem-emoji">💖</span>
+                <div class="poem-text">
+                    Günaydın prensesim, ışığım,<br>
+                    Seninle başlar her sabahım.<br>
+                    Gülüşünle açar güller,<br>
+                    Kalbim sana sevgiler.
+                </div>
+            </div>
+            
+            <div class="poem-card">
+                <span class="poem-emoji">🌼</span>
+                <div class="poem-text">
+                    Güneş doğar seninle,<br>
+                    Günüm parlar gülüşünle.<br>
+                    Kalbim hep senin yanında,<br>
+                    Günaydın aşkım, canımda. ☀️
+                </div>
+            </div>
+            
+            <div class="poem-card">
+                <span class="poem-emoji">🌹</span>
+                <div class="poem-text">
+                    Sabahın serin rüzgârı,<br>
+                    Kalbime taşır senin baharı.<br>
+                    Günaydın diyeyim meleğime,<br>
+                    Sevdam saklıdır hep içime.
+                </div>
+            </div>
+            
+            <div class="poem-card">
+                <span class="poem-emoji">🌞</span>
+                <div class="poem-text">
+                    Her sabah doğar güneşim,<br>
+                    Kalbimdeki tek hevesim.<br>
+                    Sen uyandığında hayat güzelleşir,<br>
+                    Günaydın Zehra'm, sevgim bitmez, bilirsin.
+                </div>
+            </div>
+            
+            <div class="poem-card">
+                <span class="poem-emoji">🕊️</span>
+                <div class="poem-text">
+                    Günaydın sana, tatlı meleğim,<br>
+                    Kalbimde gizli tek dileğim.<br>
+                    Her sabahım seninle başlasın,<br>
+                    Sevdam sonsuza dek artsın.
+                </div>
+            </div>
+        </div>
+        
+        <section class="capybara-section">
+            <h2 class="capybara-title">🌿 Tatlı Kapibara Dostlarımız 🌿</h2>
+            <p style="color: #228B22; font-size: 1.1rem; margin-bottom: 20px;">
+                Huzur ve sevgiyi temsil eden kapibara dostlarımız, 
+                tıpkı bu şiirler gibi kalbimizi ısıtıyor! 💚
+            </p>
+            
+            <div class="capybara-gallery">
+                <div class="capybara-item">
+                    <span class="capybara-emoji">🦫</span>
+                    <div class="capybara-text">Huzur Dolu<br>Kapibara</div>
+                </div>
+                <div class="capybara-item">
+                    <span class="capybara-emoji">🌸</span>
+                    <div class="capybara-text">Çiçekli<br>Bahçede</div>
+                </div>
+                <div class="capybara-item">
+                    <span class="capybara-emoji">💚</span>
+                    <div class="capybara-text">Sevgi Dolu<br>Kalpler</div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <div class="footer-text">Zehra için sonsuz sevgiyle... 💕</div>
+            <div class="love-meter" onclick="fillLoveMeter()">
+                <div class="love-fill" id="loveFill"></div>
+                <div class="love-meter-text">💖 SONSUZ SEVGI BUTONU 💖</div>
+            </div>
+            <p style="color: #8B008B; margin-top: 15px; font-size: 1.1rem;">
+                Her gün yeni bir günaydın, her gün yeni bir sevgi...
+            </p>
+        </footer>
+    </div>
+    
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            document.querySelector('.floating-hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+        
+        // Create hearts periodically
+        setInterval(createHeart, 800);
+        
+        // Love meter function
+        function fillLoveMeter() {
+            const loveFill = document.getElementById('loveFill');
+            loveFill.style.width = '100%';
+            
+            // Create extra hearts when clicked
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+            
+            // Reset after 3 seconds
+            setTimeout(() => {
+                loveFill.style.width = '0%';
+            }, 3000);
+        }
+        
+        // Add sparkles to poem cards on hover
+        document.querySelectorAll('.poem-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const sparkle = document.createElement('div');
+                        sparkle.className = 'sparkle';
+                        sparkle.innerHTML = '✨';
+                        sparkle.style.left = Math.random() * 100 + '%';
+                        sparkle.style.top = Math.random() * 100 + '%';
+                        card.appendChild(sparkle);
+                        
+                        setTimeout(() => {
+                            sparkle.remove();
+                        }, 2000);
+                    }, i * 200);
+                }
+            });
+        });
+        
+        // Capybara click animation
+        document.querySelectorAll('.capybara-item').forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.animation = 'none';
+                setTimeout(() => {
+                    item.style.animation = 'bounce 0.6s ease-in-out';
+                }, 10);
+            });
+        });
+    </script>
+</body>
+</html>
